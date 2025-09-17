@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Ferdi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            font-family: "Roboto", Arial, sans-serif;
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html{
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope{
+            width: 300px;
+            height: 200px;
+            position: relative;
+            perspective: 1000px;
+            background-color: #FFF;            
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            border: 2px solid #000;
+            border-radius: 15px;
+            overflow: hidden;
+            &::before {
+                content: '';
+                position: absolute;
+                z-index: -2;
+                left: -50%;
+                top: -50%;
+                width: 200%;
+                height: 200%;
+                background-color: #40E0D0;
+                background-repeat: no-repeat;
+                background-size: 50% 50%, 50% 50%;
+                background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+                animation: rotate 4s linear infinite;
+	            }
+                &::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		left: 6px;
+		top: 6px;
+		width: calc(100% - 12px);
+		height: calc(100% - 12px);
+		background: white;
+		border-radius: 5px;
+	}
+}
+        .envelope:hover{
+            transform: scale(1.05);
+        }
+ 
+        .parte_cima, .parte_baixo{
+            width: 100%;
+            height: 50%;
+            position: absolute;
+            left: 0;
+            background-color: #FFF;
+            border: 2px solid #000;
+            box-sizing: border-box;
+        }
+        .parte_cima{
+            width: 141.42% !important;
+            height: 151.42% !important;            
+            top: -260%;
+            left: -41.6%;
+            border-bottom: none;
+            border-radius: 15px;
+            transform-origin: bottom;            
+            transform: rotate(135deg);
+            z-index: 10;
+           box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        .parte_cima span{
+            position: absolute;
+            left: 74%;
+            top: 18%;
+            transform: translate(-50%, -50%) rotate(-135deg);
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff9a9e;            
+            transform: rotate(-135deg);
+        }
+
+
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 67%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 54px;
+            z-index: 20;
+            transform: translate(-50%, -50%);
+            
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 48px;
+            border-radius: 30px 30px 0 0;
+            background: #8f9779;
+        }
+        .heart::before {
+            left: 30px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .carta {
+            position: absolute;
+            width: 250px;
+            height: 350px;
+            background: #f9f9f9;
+            border: 2px solid #333;
+            border-radius: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 15;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .carta.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        
+
+        .mini-heart {
+            position: absolute;
+            top: 280px;
+            right: 40px;
+            width: 20px;
+            height: 18px;
+        }
+
+        .mini-heart::before,
+        .mini-heart::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 16px;
+            border-radius: 10px 10px 0 0;
+            background: #ff4d6d;
+        }
+
+        .mini-heart::before {
+            left: 10px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .mini-heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        .envelope {
+            cursor: pointer;
+        }
+        .mensagem_carta{
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+        .conteudo_carta{
+            border: 2px solid #000;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            width: 330px;
+            max-height: 500px;
+            overflow-y: auto;
+            font-size: 0.7em;
+
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(10deg);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1) rotate(-5deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .carta.bounce {
+            animation: bounce 0.6s ease-out;
+        }
+        
+    </style>
+</head>
+<body>
+    <main>
+        <div class="envelope" id="envelope">
+            <div class="parte_cima">
+            </div>
+            <div class="heart">
+                
+            </div>
+            
+        </div>
+        <div class="carta" id="carta">
+                <div class="rabisco rabisco1"></div>
+                <div class="rabisco rabisco2"></div>
+                <div class="rabisco rabisco3"></div>
+                <div class="rabisco rabisco4"></div>
+                <div class="rabisco rabisco5"></div>
+                <div class="rabisco rabisco6"></div>
+                <div class="rabisco rabisco7"></div>
+                <div class="mini-heart"></div>
+        </div>
+            <section>
+                <h4 style="text-align: center; margin-top: 20px; color: #556b2f;">Cada carta me lembra você...</h4>
+                <p style="text-align: center; margin-top: 10px; color: #708238;">Recorda-te do meu amor em cada nota.</p>
+        </div>
+    </main>
+    <div class="mensagem_carta" style="display: none;">
+    <section class="conteudo_carta">
+
+    </section>
+    </div>  
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const envelope = document.getElementById('envelope');
+    const carta = document.getElementById('carta');
+    const mensagemCarta = document.querySelector('.mensagem_carta');
+    const conteudoCarta = document.querySelector('.conteudo_carta');
+
+        const mensagens = [
+        "Amar é fogo que arde sem se ver. — Luís de Camões",
+        "Eu te amo porque te amo. — Carlos Drummond de Andrade",
+        "Nossas memórias são paz, e quero vivê-las em cada vão momento. — Vinícius de Moraes",
+        "O amor é uma companhia, e você é a minha. — Fernando Pessoa (Alberto Caeiro)",
+        "Se tu me amas, ama-me em alto e bom som!. — Mário Quintana",
+        "Amo-te sem saber como, nem quando, nem de onde. Amo-te porque te amo! — Pablo Neruda",
+        "Eu te amo não só pelo que você é, mas pelo que sou quando estou com você. — Roy Croft",
+        "Em todo o mundo, não existe coração como o teu. — Emily Dickinson",
+        "Se eu tivesse uma flor para cada vez que penso em você, eu caminharia pelo meu jardim para sempre. — Alfred Tennyson",
+        "Amar é encontrar na felicidade do outro a sua própria felicidade. — Gottfried Leibniz",
+        "No meio do inverno, aprendi finalmente que havia dentro de mim um verão inesquecível de todos os nossos dias juntos :) — Albert Camus",
+        "Teu sorriso é a luz que faz meu dia. — Anônimo",
+        "A cada dia que passa, gosto mais de ti, e mais desejo estar perto. — Anônimo",
+        "Amo-te como amigo e como amante, numa sempre diversa realidade. — Vinícius de Moraes" ,
+        "Antes que o mundo acabe, deita-te e prova esse milagre do gosto que se fez na minha boca.— Hilda Hilst",
+    ];
+
+    envelope.addEventListener('click', function() {
+        carta.classList.add('show', 'bounce');
+
+        setTimeout(() => {
+            carta.classList.remove('bounce');
+        }, 600);
+
+        const mensagemAleatoria = mensagens[Math.floor(Math.random() * mensagens.length)];
+        conteudoCarta.innerHTML = `<p>${mensagemAleatoria}</p>`;
+    });
+
+    carta.addEventListener('click', function() {
+        if(!carta.classList.contains('show')) return;
+        carta.classList.remove('show');
+        mensagemCarta.style.display = 'flex';
+    });
+
+    mensagemCarta.addEventListener('click', function() {
+        mensagemCarta.style.display = 'none';
+    });
+});
+</script>
+</body>
+</html>
